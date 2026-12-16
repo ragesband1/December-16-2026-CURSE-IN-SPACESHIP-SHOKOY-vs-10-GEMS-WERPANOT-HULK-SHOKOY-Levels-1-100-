@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CURSE IN SPACESHIP: SHOKOY vs 10 GEMS & WERPANOT HULK SHOKOY (Levels 1-100)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap');
+
+    :root {
+      --ocean-neon: #00f5b8;
+      --ocean-deep: #04121e;
+      --panel-bg: rgba(7, 22, 36, 0.82);
+      --rainbow-grad: linear-gradient(90deg, #00f5b8, #00d4ff, #a855f7, #ec4899, #f59e0b, #00f5b8);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 15%, #092c44 0%, #04101a 55%, #02070d 100%);
+      color: #ecfeff;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .rainbow-text {
+      background: var(--rainbow-grad);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rainbowShift 6s linear infinite;
+    }
+
+    .rainbow-border {
+      position: relative;
+    }
+
+    .rainbow-border::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: var(--rainbow-grad);
+      background-size: 250% auto;
+      animation: rainbowShift 5s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 250% 50%; }
+    }
+
+    .vr-glass {
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 245, 184, 0.24);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(0, 245, 184, 0.06);
+    }
+
+    .glow-btn {
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 0 14px rgba(0, 245, 184, 0.25);
+    }
+
+    .glow-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 24px rgba(0, 245, 184, 0.55), 0 0 14px rgba(168, 85, 247, 0.35);
+      filter: brightness(1.08);
+    }
+
+    .glow-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* 3D Perspective Space Arena */
+    .arena-stage {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      perspective: 950px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 245, 184, 0.12), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.12), transparent 45%),
+        linear-gradient(180deg, #030b14 0%, #061828 62%, #04121e 100%);
+    }
+
+    @media (min-width: 768px) {
+      .arena-stage {
+        height: 520px;
+      }
+    }
+
+    .arena-grid {
+      position: absolute;
+      inset: -40px;
+      transform-style: preserve-3d;
+      background-image:
+        linear-gradient(to right, rgba(0, 245, 184, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 245, 184, 0.11) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transform: rotateX(56deg) translateY(90px) scale(1.4);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .vr-visor-frame {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.8), inset 0 0 18px rgba(0, 245, 184, 0.25);
+    }
+
+    .vr-reticle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 78px;
+      height: 78px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 26;
+      transition: transform 0.08s ease-out;
+    }
+
+    .vr-reticle.shake {
+      animation: reticleShake 0.24s ease-in-out;
+    }
+
+    @keyframes reticleShake {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+      20% { transform: translate(calc(-50% - 10px), calc(-50% + 5px)) rotate(-8deg); }
+      45% { transform: translate(calc(-50% + 10px), calc(-50% - 6px)) rotate(8deg); }
+      70% { transform: translate(calc(-50% - 6px), calc(-50% - 4px)) rotate(-4deg); }
+    }
+
+    .enemy-card {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+      transition: filter 0.15s ease;
+    }
+
+    .enemy-card.locked-target {
+      z-index: 20;
+      filter: drop-shadow(0 0 16px rgba(0, 245, 184, 0.75));
+    }
+
+    .enemy-card.hit-flash {
+      animation: enemyHit 0.16s ease;
+    }
+
+    @keyframes enemyHit {
+      0% { transform: translate(-50%, -50%) scale(1.12); filter: brightness(2); }
+      100% { transform: translate(-50%, -50%) scale(1); filter: brightness(1); }
+    }
+
+    .laser-bolt {
+      position: absolute;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00f5b8, #38bdf8, #f472b6);
+      box-shadow: 0 0 12px #00f5b8, 0 0 22px #38bdf8;
+      transform-origin: left center;
+      pointer-events: none;
+      z-index: 22;
+      animation: laserFade 0.22s ease-out forwards;
+    }
+
+    @keyframes laserFade {
+      0% { opacity: 1; transform: var(--bolt-transform) scaleX(0.4); }
+      60% { opacity: 1; transform: var(--bolt-transform) scaleX(1.05); }
+      100% { opacity: 0; transform: var(--bolt-transform) scaleX(1.2); }
+    }
+
+    /* Sparkler Cursor Trail */
+    .sparkle-dot {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      animation: sparkleAnim 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkleAnim {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.1) rotate(180deg);
+      }
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(3, 13, 22, 0.6);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 245, 184, 0.35);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 245, 184, 0.65);
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 md:p-6">
+  <!-- Toast / Status Banner (replaces alert()) -->
+  <div id="toastBanner" class="fixed top-4 right-4 z-50 max-w-sm hidden vr-glass rainbow-border rounded-2xl px-4 py-3 text-sm font-semibold shadow-2xl">
+    <div class="flex items-start gap-2.5">
+      <span id="toastIcon" class="text-lg leading-none">⚡</span>
+      <div id="toastText" class="text-cyan-100">Ready</div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto space-y-4 sm:space-y-5">
+    <!-- Top Header & Audio/AI Controls -->
+    <header class="vr-glass rainbow-border rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold tracking-wider uppercase mb-2">
+            <span>🛸 VR Spaceship Link-Extraction Typing Shooter</span>
+            <span class="text-fuchsia-300">• Levels 1–100</span>
+          </div>
+          <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-black tracking-wide rainbow-text leading-tight">
+            CURSE IN SPACESHIP: SHOKOY vs 10 GEMS &amp; WERPANOT HULK SHOKOY
+          </h1>
+          <p class="text-xs sm:text-sm text-cyan-200/80 mt-1">
+            Extract any URL into live combat words, type accurately to fire VR energy bolts, block wrong keys, and defeat <span class="text-emerald-300 font-semibold">Nee Villain Shokoy</span>, <span class="text-amber-300 font-semibold">Armored Dog Shokoy</span>, and <span class="text-fuchsia-300 font-semibold">Werpanot Hulk Shokoy</span> using the <span class="text-cyan-300 font-semibold">10 Gems</span>!
+          </p>
+        </div>
+
+        <!-- Audio, AI Voice, Music & Reset Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleVoiceBtn" class="glow-btn px-3.5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <span>🗣️</span> <span id="voiceLabel">AI Voice: ON</span>
+          </button>
+          <button id="toggleSfxBtn" class="glow-btn px-3.5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <span>🔊</span> <span id="sfxLabel">SFX: ON</span>
+          </button>
+          <button id="toggleMusicBtn" class="glow-btn px-3.5 py-2.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/50 text-fuchsia-200 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <span>🎵</span> <span id="musicLabel">Synth Music: OFF</span>
+          </button>
+          <button id="speakTwistBtn" class="glow-btn px-3.5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <span>⚡</span> <span>Trigger Twist</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 10 Gems Bar -->
+      <div class="mt-4 pt-3 border-t border-cyan-400/15 flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-cyan-200 flex items-center gap-2">
+          <span>💎 10 Gems Resonance Matrix:</span>
+          <span id="gemCountText" class="text-emerald-300">0 / 10 Charged</span>
+        </div>
+        <div id="gemsContainer" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
+      </div>
+    </header>
+
+    <!-- Link / URL Input & Live Extraction Panel -->
+    <section class="vr-glass rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-display text-sm sm:text-base font-extrabold text-emerald-300 tracking-wide uppercase flex items-center gap-2">
+            <span>🔗 Live URL / Link Extractor &amp; Combat Token Converter</span>
+          </h2>
+          <p class="text-xs text-cyan-200/75">Paste any link—extracted domains, paths, queries, and tokens become typed targets &amp; spaceship power-ups.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-sample="https://spaceship-curse.io/episodes/shokoy-armored-dog/gear?gem=emerald&mode=vr#werpanot-hulk" class="sample-link-btn px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-emerald-900/60 border border-emerald-500/30 text-[11px] font-semibold text-emerald-200 transition">
+            Sample: Shokoy Gear Link
+          </button>
+          <button data-sample="https://10gems.nexus/showdown/nee-villain-shokoy/werpanot-hulk-shokoy?power=hypernova&sector=99#finale" class="sample-link-btn px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-fuchsia-900/60 border border-fuchsia-500/30 text-[11px] font-semibold text-fuchsia-200 transition">
+            Sample: 10 Gems Finale Link
+          </button>
+          <button data-sample="https://orbit.dev/lab/quantum-shield-protocol?wave=boss&turbo=true" class="sample-link-btn px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-cyan-900/60 border border-cyan-500/30 text-[11px] font-semibold text-cyan-200 transition">
+            Sample: Orbit Lab Link
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input
+          id="urlInput"
+          type="text"
+          value="https://spaceship-curse.io/episodes/shokoy-armored-dog/gear?gem=emerald&mode=vr#werpanot-hulk"
+          placeholder="Paste or type any URL / link here (e.g., https://example.com/shokoy/boss?gem=star)..."
+          class="flex-1 px-4 py-3 rounded-2xl bg-slate-950/85 border border-emerald-400/40 focus:border-emerald-300 focus:outline-none text-sm font-mono-code text-emerald-100 placeholder-cyan-500/50"
+        />
+        <button id="extractBtn" class="glow-btn px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-cyan-500 to-fuchsia-500 text-slate-950 font-extrabold text-sm tracking-wide flex items-center justify-center gap-2">
+          <span>⚡</span> <span>EXTRACT &amp; INJECT</span>
+        </button>
+      </div>
+
+      <!-- Extracted Structure & Tokens -->
+      <div id="extractedPreview" class="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 rounded-2xl bg-slate-950/70 border border-cyan-400/20">
+          <div class="text-cyan-400 font-bold uppercase text-[10px]">Protocol &amp; Host</div>
+          <div id="extHost" class="font-mono-code text-emerald-200 font-bold mt-1 truncate">https://spaceship-curse.io</div>
+          <div id="extModifier" class="text-[11px] text-fuchsia-300 mt-1">Modifier: +15% Laser Crit</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-950/70 border border-cyan-400/20">
+          <div class="text-cyan-400 font-bold uppercase text-[10px]">Path Segments</div>
+          <div id="extPath" class="font-mono-code text-cyan-100 mt-1 break-words">episodes / shokoy-armored-dog / gear</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-950/70 border border-cyan-400/20">
+          <div class="text-cyan-400 font-bold uppercase text-[10px]">Query &amp; Hash</div>
+          <div id="extQuery" class="font-mono-code text-amber-200 mt-1 break-words">gem=emerald, mode=vr #werpanot-hulk</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-950/70 border border-cyan-400/20">
+          <div class="text-cyan-400 font-bold uppercase text-[10px]">Extracted Combat Words</div>
+          <div id="extTokens" class="flex flex-wrap gap-1 mt-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid: 3D VR Arena + Level/Episode & Persistent Log -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5">
+      <!-- Left / Center: VR Shooter Arena (8 cols) -->
+      <div class="xl:col-span-8 space-y-4">
+        <div class="vr-glass rainbow-border rounded-3xl overflow-hidden">
+          <!-- HUD Top Bar -->
+          <div class="px-4 py-3 bg-slate-950/80 border-b border-emerald-400/20 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-display font-bold text-emerald-300">LVL <span id="hudLevel">1</span>/100</span>
+              <span id="hudEpisodeBadge" class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-semibold">
+                Ep 1: Spaceship Breach
+              </span>
+              <span class="text-amber-300 font-bold">SCORE: <span id="hudScore">0</span></span>
+              <span class="text-fuchsia-300 font-bold">COMBO: <span id="hudCombo">0x</span></span>
+              <span class="text-cyan-300 font-bold">ACC: <span id="hudAcc">100%</span></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="startWaveBtn" class="glow-btn px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">
+                ▶ LAUNCH WAVE
+              </button>
+              <button id="nextLevelBtn" class="glow-btn px-3 py-1.5 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400/50 text-cyan-200 font-bold text-xs">
+                LVL +1 ⏭
+              </button>
+            </div>
+          </div>
+
+          <!-- Ship Hull & Boss Integrity Bars -->
+          <div class="px-4 py-2 bg-slate-950/60 border-b border-cyan-400/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <div class="flex justify-between font-bold mb-1">
+                <span class="text-emerald-300">🚀 SPACESHIP HULL</span>
+                <span id="hullText" class="text-emerald-200">100 / 100</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="hullBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-200" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold mb-1">
+                <span class="text-fuchsia-300">🌊 WAVE / BOSS PROGRESS</span>
+                <span id="waveProgressText" class="text-fuchsia-200">0 / 5 Enemies</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="waveBar" class="h-full bg-gradient-to-r from-amber-400 via-fuchsia-500 to-emerald-400 transition-all duration-200" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Arena Stage -->
+          <div id="arenaStage" class="arena-stage">
+            <div id="arenaGrid" class="arena-grid"></div>
+            <div class="vr-visor-frame"></div>
+
+            <!-- Twist / Narrative Banner inside Arena -->
+            <div id="twistBanner" class="absolute top-3 left-1/2 -translate-x-1/2 z-24 w-[92%] max-w-xl px-4 py-2 rounded-2xl bg-slate-950/85 border border-fuchsia-400/50 text-center text-xs sm:text-sm font-bold text-fuchsia-200 shadow-lg">
+              ⚡ Twist Ready: Type words accurately to charge the 10 Gems against Werpanot Hulk Shokoy!
+            </div>
+
+            <!-- VR Reticle -->
+            <div id="vrReticle" class="vr-reticle">
+              <svg viewBox="0 0 80 80" class="w-full h-full">
+                <circle cx="40" cy="40" r="28" fill="none" stroke="#00f5b8" stroke-width="2" stroke-dasharray="10 6" opacity="0.85" />
+                <circle cx="40" cy="40" r="6" fill="none" stroke="#f472b6" stroke-width="2" />
+                <line x1="40" y1="4" x2="40" y2="16" stroke="#00f5b8" stroke-width="2.5" />
+                <line x1="40" y1="64" x2="40" y2="76" stroke="#00f5b8" stroke-width="2.5" />
+                <line x1="4" y1="40" x2="16" y2="40" stroke="#00f5b8" stroke-width="2.5" />
+                <line x1="64" y1="40" x2="76" y2="40" stroke="#00f5b8" stroke-width="2.5" />
+              </svg>
+            </div>
+
+            <!-- Enemies container -->
+            <div id="enemiesLayer" class="absolute inset-0 z-15"></div>
+
+            <!-- Bottom VR Typing Readout inside Stage -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-26 w-[94%] max-w-lg px-4 py-2.5 rounded-2xl bg-slate-950/90 border border-emerald-400/45 flex items-center justify-between gap-3">
+              <div class="text-xs text-cyan-300 font-bold uppercase shrink-0">⌨️ VR KeyBuffer:</div>
+              <div id="liveTypedBuffer" class="font-mono-code text-sm sm:text-base font-extrabold text-emerald-300 tracking-wider truncate">
+                [Click Launch Wave &amp; Type]
+              </div>
+              <div id="shotStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-200 shrink-0">
+                READY
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile / Direct Typing Input Helper -->
+        <div class="vr-glass rounded-2xl p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input
+            id="directTypeInput"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Type here or directly on your keyboard to fire energy bolts at Shokoy targets..."
+            class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950/85 border border-cyan-400/40 focus:border-emerald-300 focus:outline-none text-sm font-mono-code text-cyan-100"
+          />
+          <button id="clearBufferBtn" class="glow-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/30 text-xs font-bold text-cyan-200">
+            Clear Buffer
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Levels 1-100 / Episodes & Persistent Audit Log (4 cols) -->
+      <div class="xl:col-span-4 space-y-4">
+        <!-- Episode & Level 1-100 Selector -->
+        <div class="vr-glass rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="font-display text-sm font-extrabold text-cyan-300 uppercase tracking-wide">
+              🌌 Episodes &amp; Levels (1–100)
+            </h2>
+            <span id="selectedLevelLabel" class="text-xs font-bold text-emerald-300">Level 1</span>
+          </div>
+
+          <label for="levelSlider" class="block text-[11px] text-cyan-200/80 mb-1">
+            Jump to any level (1–100):
+          </label>
+          <input id="levelSlider" type="range" min="1" max="100" value="1" class="w-full accent-emerald-400 cursor-pointer mb-3" />
+
+          <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+            <button data-jump-level="1" class="jump-lvl-btn px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-left font-semibold text-emerald-200">
+              Ep 1 (L1–20): <span class="block text-[10px] text-cyan-300">Spaceship Breach</span>
+            </button>
+            <button data-jump-level="21" class="jump-lvl-btn px-2.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-left font-semibold text-cyan-200">
+              Ep 2 (L21–45): <span class="block text-[10px] text-emerald-300">Nee Villain Shokoy</span>
+            </button>
+            <button data-jump-level="46" class="jump-lvl-btn px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left font-semibold text-amber-200">
+              Ep 3 (L46–75): <span class="block text-[10px] text-amber-300">Armored Dog Shokoy Gear</span>
+            </button>
+            <button data-jump-level="76" class="jump-lvl-btn px-2.5 py-2 rounded-xl bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-400/30 text-left font-semibold text-fuchsia-200">
+              Ep 4 (L76–100): <span class="block text-[10px] text-fuchsia-300">10 Gems vs Werpanot Hulk</span>
+            </button>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-950/75 border border-emerald-400/20 text-xs space-y-1">
+            <div class="font-bold text-emerald-300" id="levelRosterTitle">Active Roster Preview:</div>
+            <div id="levelRosterDesc" class="text-cyan-100/85 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Persistent Save & Audit History Log -->
+        <div class="vr-glass rounded-3xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <h2 class="font-display text-sm font-extrabold text-fuchsia-300 uppercase tracking-wide">
+                📜 Persistent Audit &amp; Link Log
+              </h2>
+              <p class="text-[11px] text-cyan-200/70">Saved locally across reloads. Optional gate protects destructive log wipes.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <button id="saveCheckpointBtn" class="glow-btn px-3 py-1.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/50 text-emerald-200 text-xs font-bold">
+              💾 Save Snapshot
+            </button>
+            <input
+              id="gatePassInput"
+              type="password"
+              placeholder="Gate key (optional, default: shokoy10)"
+              class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-xl bg-slate-950/85 border border-fuchsia-400/30 text-xs font-mono-code text-fuchsia-100"
+            />
+            <button id="clearLogBtn" class="glow-btn px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 text-xs font-bold">
+              🗑️ Wipe Log
+            </button>
+          </div>
+
+          <div id="auditLogList" class="max-h-60 overflow-y-auto custom-scroll space-y-2 pr-1 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, 10 GEMS, EPISODES (LEVELS 1-100) & STATE
+    // =========================================================================
+    const STORAGE_KEY = "CURSE_IN_SPACESHIP_SHOKOY_STATE_V1";
+    const LOG_GATE_KEY = "shokoy10";
+
+    const TEN_GEMS = [
+      { id: "emerald", name: "Abyssal Emerald", color: "#10b981", icon: "💚" },
+      { id: "sapphire", name: "Tidal Sapphire", color: "#0ea5e9", icon: "💙" },
+      { id: "amethyst", name: "Curse Amethyst", color: "#a855f7", icon: "💜" },
+      { id: "ruby", name: "Solar Ruby", color: "#f43f5e", icon: "❤️" },
+      { id: "topaz", name: "Armor Topaz", color: "#f59e0b", icon: "💛" },
+      { id: "quartz", name: "Prism Quartz", color: "#ec4899", icon: "🩷" },
+      { id: "jade", name: "Fang Jade", color: "#22c55e", icon: "🟩" },
+      { id: "cobalt", name: "Void Cobalt", color: "#3b82f6", icon: "🔷" },
+      { id: "opal", name: "Nebula Opal", color: "#14b8a6", icon: "🩵" },
+      { id: "omega", name: "Omega Star", color: "#facc15", icon: "🌟" }
+    ];
+
+    const BASE_WORDS = [
+      "shokoy", "spaceship", "curse", "laser", "orbit", "nebula", "quantum",
+      "shield", "thruster", "void", "plasma", "hyper", "sonar", "abyss",
+      "reactor", "warp", "comet", "meteor", "pulsar", "vortex"
+    ];
+
+    const NEE_VILLAIN_WORDS = [
+      "nee-shokoy", "villain-curse", "dark-fin", "shadow-tide", "trickster",
+      "hex-scale", "void-fin", "nee-claw", "spite-wave", "curse-spark"
+    ];
+
+    const ARMORED_DOG_GEAR_WORDS = [
+      "dog-armor", "bark-cannon", "iron-collar", "shokoy-hound", "claw-plate",
+      "cyber-fang", "paw-thruster", "dog-visor", "heavy-harness", "howl-pulse"
+    ];
+
+    const WERPANOT_HULK_WORDS = [
+      "werpanot-hulk", "hulk-shokoy", "ten-gems-burst", "omega-smash",
+      "titan-fin", "gamma-tide", "mega-werpanot", "gem-overdrive",
+      "shokoy-colossus", "starlight-nova"
+    ];
+
+    const state = {
+      level: 1,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      correctKeystrokes: 0,
+      totalKeystrokes: 0,
+      hull: 100,
+      gemsCharged: [],
+      voiceEnabled: true,
+      sfxEnabled: true,
+      musicEnabled: false,
+      extractedTokens: ["shokoy-gear", "emerald-vr", "werpanot-hulk", "spaceship-curse"],
+      extractedUrl: "https://spaceship-curse.io/episodes/shokoy-armored-dog/gear?gem=emerald&mode=vr#werpanot-hulk",
+      extractedModifier: "+15% Laser Crit",
+      auditLogs: [],
+      waveActive: false,
+      enemies: [],
+      waveSpawned: 0,
+      waveTotal: 5,
+      waveDefeated: 0,
+      currentBuffer: "",
+      spawnTimer: null,
+      moveTimer: null,
+      voiceToggleAlt: false
+    };
+
+    // =========================================================================
+    // 2. TOAST / NOTIFICATION HELPER (NO alert())
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(message, icon = "⚡") {
+      const banner = document.getElementById("toastBanner");
+      const textEl = document.getElementById("toastText");
+      const iconEl = document.getElementById("toastIcon");
+      iconEl.textContent = icon;
+      textEl.textContent = message;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 3400);
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO API SFX & SYNTH MUSIC + WEB SPEECH AI VOICE
+    // =========================================================================
+    let audioCtx = null;
+    let musicInterval = null;
+    let musicStep = 0;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, endFreq, duration, type = "sawtooth", gainPeak = 0.12) {
+      if (!state.sfxEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(gainPeak, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (err) {
+        // Ignore audio scheduling errors
+      }
+    }
+
+    function sfxLaserShoot() {
+      playTone(880, 220, 0.13, "sawtooth", 0.11);
+    }
+
+    function sfxEnemyHit(isGem = false) {
+      if (isGem) {
+        playTone(620, 1280, 0.2, "triangle", 0.15);
+      } else {
+        playTone(340, 110, 0.12, "square", 0.09);
+      }
+    }
+
+    function sfxEnemyDefeated() {
+      playTone(190, 52, 0.28, "sawtooth", 0.15);
+      setTimeout(() => playTone(520, 960, 0.16, "sine", 0.1), 60);
+    }
+
+    function sfxWrongKey() {
+      playTone(135, 78, 0.18, "sawtooth", 0.14);
+    }
+
+    function sfxBossRoar() {
+      playTone(120, 42, 0.55, "sawtooth", 0.18);
+      setTimeout(() => playTone(95, 36, 0.45, "square", 0.12), 140);
+    }
+
+    function startSynthMusic() {
+      stopSynthMusic();
+      if (!state.musicEnabled) return;
+      const notes = [110, 130.81, 146.83, 164.81, 196, 164.81, 146.83, 130.81];
+      musicInterval = setInterval(() => {
+        if (!state.musicEnabled) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const freq = notes[musicStep % notes.length];
+          musicStep++;
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } catch (e) {}
+      }, 300);
+    }
+
+    function stopSynthMusic() {
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+    }
+
+    function speakAI(phrase) {
+      if (!state.voiceEnabled) return;
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(phrase);
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+          const englishVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+          const pool = englishVoices.length > 0 ? englishVoices : voices;
+          state.voiceToggleAlt = !state.voiceToggleAlt;
+          utter.voice = state.voiceToggleAlt ? pool[0] : pool[pool.length - 1];
+        }
+        utter.rate = 1.05;
+        utter.pitch = state.voiceToggleAlt ? 1.08 : 0.92;
+        utter.volume = 0.85;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        // Speech synthesis fallback ignored
+      }
+    }
+
+    // =========================================================================
+    // 4. EPISODES (LEVELS 1-100) & LINK EXTRACTION ENGINE
+    // =========================================================================
+    function getEpisodeInfo(level) {
+      if (level <= 20) {
+        return {
+          ep: 1,
+          name: "Ep 1: Spaceship Breach",
+          summary: "Curse breaches the hull! Type extracted link words & ship systems to blast incoming swarm drones."
+        };
+      } else if (level <= 45) {
+        return {
+          ep: 2,
+          name: "Ep 2: Nee Villain Shokoy",
+          summary: "Nee Villain Shokoy warps in with hex-fin traps! Type exact villain & link words to shatter dark tide shields."
+        };
+      } else if (level <= 75) {
+        return {
+          ep: 3,
+          name: "Ep 3: Armored Dog Shokoy Gear",
+          summary: "Armored Dog Shokoy charges in heavy Shokoy gear & bark cannons! Precision typing pierces dog armor plates."
+        };
+      } else {
+        return {
+          ep: 4,
+          name: "Ep 4: 10 Gems vs Werpanot Hulk Shokoy",
+          summary: "Ultimate Showdown! Charge all 10 Gems to unleash cosmic power against Werpanot Hulk Shokoy!"
+        };
+      }
+    }
+
+    function extractLinkData(rawUrl) {
+      const cleaned = (rawUrl || "").trim();
+      let candidate = cleaned;
+      if (!/^https?:\/\//i.test(candidate)) {
+        candidate = "https://" + candidate.replace(/^\/+/, "");
+      }
+
+      let parsed;
+      try {
+        parsed = new URL(candidate);
+      } catch (e) {
+        parsed = new URL("https://spaceship-curse.io/shokoy/wave?gem=omega#hulk");
+      }
+
+      const host = `${parsed.protocol}//${parsed.hostname}`;
+      const pathSegments = parsed.pathname
+        .split("/")
+        .map(s => s.replace(/[^a-zA-Z0-9-]/g, "").toLowerCase())
+        .filter(Boolean);
+
+      const queryPairs = [];
+      parsed.searchParams.forEach((val, key) => {
+        queryPairs.push(`${key}=${val}`);
+      });
+
+      const hashClean = parsed.hash ? parsed.hash.replace(/^#/, "") : "";
+
+      const rawBag = [
+        ...parsed.hostname.split("."),
+        ...pathSegments,
+        ...Array.from(parsed.searchParams.keys()),
+        ...Array.from(parsed.searchParams.values()),
+        ...hashClean.split(/[-_=&/]+/)
+      ];
+
+      const tokens = [];
+      const seen = new Set();
+      for (const item of rawBag) {
+        const cleanTok = String(item || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9-]/g, "")
+          .slice(0, 15);
+        if (cleanTok.length >= 3 && !seen.has(cleanTok) && !["www", "com", "org", "net", "http", "https"].includes(cleanTok)) {
+          seen.add(cleanTok);
+          tokens.push(cleanTok);
+        }
+        if (tokens.length >= 8) break;
+      }
+
+      if (tokens.length < 3) {
+        ["shokoy-link", "gem-pulse", "orbit-core", "werpanot"].forEach(fallback => {
+          if (!tokens.includes(fallback)) tokens.push(fallback);
+        });
+      }
+
+      let modifier = "+15% Laser Crit";
+      const joinedAll = `${parsed.href}`.toLowerCase();
+      if (joinedAll.includes("gem") || joinedAll.includes("10")) {
+        modifier = "+2 Gem Charge Bonus";
+        unlockNextGem();
+      } else if (joinedAll.includes("hulk") || joinedAll.includes("werpanot")) {
+        modifier = "+30% Hulk Breaker Damage";
+      } else if (joinedAll.includes("dog") || joinedAll.includes("armor")) {
+        modifier = "+25% Armor Piercing";
+      } else if (joinedAll.includes("nee") || joinedAll.includes("villain")) {
+        modifier = "+20% Curse Purge Combo";
+      }
+
+      state.extractedUrl = parsed.href;
+      state.extractedTokens = tokens;
+      state.extractedModifier = modifier;
+
+      renderExtractedPreview(host, pathSegments, queryPairs, hashClean, tokens, modifier);
+      appendAuditLog("LINK_EXTRACT", `Extracted ${tokens.length} targets from ${parsed.hostname} (${modifier})`);
+      saveState();
+      showToast(`Extracted ${tokens.length} live targets from ${parsed.hostname}!`, "🔗");
+      speakAI(`Link extracted. ${tokens.length} new combat targets injected into spaceship.`);
+    }
+
+    function renderExtractedPreview(host, pathSegments, queryPairs, hashClean, tokens, modifier) {
+      document.getElementById("extHost").textContent = host;
+      document.getElementById("extModifier").textContent = `Modifier: ${modifier}`;
+      document.getElementById("extPath").textContent = pathSegments.length ? pathSegments.join(" / ") : "(root)";
+      const qText = queryPairs.length ? queryPairs.join(", ") : "(no query)";
+      const hText = hashClean ? ` #${hashClean}` : "";
+      document.getElementById("extQuery").textContent = qText + hText;
+
+      const tokBox = document.getElementById("extTokens");
+      tokBox.innerHTML = "";
+      tokens.forEach(t => {
+        const span = document.createElement("span");
+        span.className = "px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-mono-code text-[11px]";
+        span.textContent = t;
+        tokBox.appendChild(span);
+      });
+    }
+
+    // =========================================================================
+    // 5. 10 GEMS & TWIST MECHANICS
+    // =========================================================================
+    function renderGemsBar() {
+      const container = document.getElementById("gemsContainer");
+      const countText = document.getElementById("gemCountText");
+      container.innerHTML = "";
+      countText.textContent = `${state.gemsCharged.length} / 10 Charged`;
+
+      TEN_GEMS.forEach(gem => {
+        const active = state.gemsCharged.includes(gem.id);
+        const badge = document.createElement("div");
+        badge.className = `px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 border transition ${
+          active
+            ? "bg-slate-900/90 text-white shadow-md scale-105"
+            : "bg-slate-950/50 text-slate-500 border-slate-700/60 opacity-60"
+        }`;
+        badge.style.borderColor = active ? gem.color : "";
+        badge.style.boxShadow = active ? `0 0 12px ${gem.color}66` : "none";
+        badge.innerHTML = `<span>${gem.icon}</span><span>${gem.name.split(" ")[1]}</span>`;
+        container.appendChild(badge);
+      });
+    }
+
+    function unlockNextGem() {
+      const next = TEN_GEMS.find(g => !state.gemsCharged.includes(g.id));
+      if (!next) {
+        triggerTenGemsOverdrive();
+        return;
+      }
+      state.gemsCharged.push(next.id);
+      renderGemsBar();
+      showToast(`Gem Charged: ${next.name}! (${state.gemsCharged.length}/10)`, next.icon);
+      if (state.gemsCharged.length === 10) {
+        triggerTenGemsOverdrive();
+      }
+    }
+
+    function triggerTenGemsOverdrive() {
+      state.score += 1500;
+      state.hull = Math.min(100, state.hull + 25);
+      const banner = document.getElementById("twistBanner");
+      banner.textContent = "💎 TWIST UNLEASHED: ALL 10 GEMS RESONATE AGAINST WERPANOT HULK SHOKOY! +1500 PTS & +25 HULL!";
+      sfxBossRoar();
+      speakAI("Twist unleashed! All ten gems ignite against Werpanot Hulk Shokoy!");
+      appendAuditLog("10_GEMS_TWIST", `10 Gems Overdrive triggered at Level ${state.level}!`);
+      updateHUD();
+    }
+
+    function triggerManualTwist() {
+      const twists = [
+        "⚡ TWIST: Nee Villain Shokoy hijacks the radar—type fast to break the curse!",
+        "🐶 TWIST: Armored Dog Shokoy equips heavy Shokoy gear—hit weak points with accurate keys!",
+        "💎 TWIST: The 10 Gems align against Werpanot Hulk Shokoy—every exact word blasts Hulk armor!"
+      ];
+      const pick = twists[(state.level + state.combo) % twists.length];
+      document.getElementById("twistBanner").textContent = pick;
+      unlockNextGem();
+      sfxBossRoar();
+      speakAI(pick.replace(/[^a-zA-Z0-9\s!]/g, ""));
+    }
+
+    // =========================================================================
+    // 6. ENEMY SPAWNING, TYPING-TO-SHOOT COMBAT & WAVE LOOP
+    // =========================================================================
+    function pickPromptWord(archetype) {
+      const linkPool = state.extractedTokens || [];
+      const useLink = linkPool.length > 0 && Math.random() < 0.42;
+      if (useLink) {
+        return linkPool[Math.floor(Math.random() * linkPool.length)];
+      }
+      if (archetype === "werpanot_hulk") {
+        return WERPANOT_HULK_WORDS[Math.floor(Math.random() * WERPANOT_HULK_WORDS.length)];
+      }
+      if (archetype === "armored_dog") {
+        return ARMORED_DOG_GEAR_WORDS[Math.floor(Math.random() * ARMORED_DOG_GEAR_WORDS.length)];
+      }
+      if (archetype === "nee_villain") {
+        return NEE_VILLAIN_WORDS[Math.floor(Math.random() * NEE_VILLAIN_WORDS.length)];
+      }
+      return BASE_WORDS[Math.floor(Math.random() * BASE_WORDS.length)];
+    }
+
+    function determineArchetypeForLevel(level) {
+      if (level >= 76) {
+        return Math.random() < 0.55 ? "werpanot_hulk" : (Math.random() < 0.5 ? "armored_dog" : "nee_villain");
+      }
+      if (level >= 46) {
+        return Math.random() < 0.55 ? "armored_dog" : (Math.random() < 0.5 ? "nee_villain" : "drone");
+      }
+      if (level >= 21) {
+        return Math.random() < 0.55 ? "nee_villain" : "drone";
+      }
+      return Math.random() < 0.25 ? "nee_villain" : "drone";
+    }
+
+    function getArchetypeVisual(archetype) {
+      switch (archetype) {
+        case "werpanot_hulk":
+          return {
+            emoji: "🦍⚡",
+            label: "WERPANOT HULK SHOKOY",
+            badgeClass: "bg-fuchsia-500/25 text-fuchsia-200 border-fuchsia-400/60",
+            hp: 2
+          };
+        case "armored_dog":
+          return {
+            emoji: "🐕‍🦺🛡️",
+            label: "ARMORED DOG SHOKOY",
+            badgeClass: "bg-amber-500/25 text-amber-200 border-amber-400/60",
+            hp: 2
+          };
+        case "nee_villain":
+          return {
+            emoji: "🦹‍♂️🔱",
+            label: "NEE VILLAIN SHOKOY",
+            badgeClass: "bg-emerald-500/25 text-emerald-200 border-emerald-400/60",
+            hp: 1
+          };
+        default:
+          return {
+            emoji: "👾🛸",
+            label: "CURSE SHOKOY DRONE",
+            badgeClass: "bg-cyan-500/25 text-cyan-200 border-cyan-400/60",
+            hp: 1
+          };
+      }
+    }
+
+    function startWave() {
+      stopWaveTimers();
+      clearEnemiesDom();
+
+      state.waveActive = true;
+      state.enemies = [];
+      state.currentBuffer = "";
+      state.waveSpawned = 0;
+      state.waveDefeated = 0;
+      state.waveTotal = Math.min(10, 4 + Math.floor(state.level / 15));
+
+      const epInfo = getEpisodeInfo(state.level);
+      document.getElementById("twistBanner").textContent =
+        `🚀 Level ${state.level} (${epInfo.name}) — Type the glowing target words to fire! Wrong keys block your shot!`;
+
+      updateBufferUI("READY");
+      updateHUD();
+      sfxBossRoar();
+      speakAI(`Level ${state.level}. ${epInfo.name}. Type targets to shoot!`);
+
+      spawnEnemy();
+      const spawnIntervalMs = Math.max(1350, 2600 - state.level * 12);
+      state.spawnTimer = setInterval(() => {
+        if (!state.waveActive) return;
+        if (state.waveSpawned < state.waveTotal && state.enemies.length < 4) {
+          spawnEnemy();
+        }
+      }, spawnIntervalMs);
+
+      state.moveTimer = setInterval(() => {
+        stepEnemies();
+      }, 90);
+
+      const directInput = document.getElementById("directTypeInput");
+      if (directInput) {
+        directInput.focus();
+      }
+    }
+
+    function stopWaveTimers() {
+      if (state.spawnTimer) {
+        clearInterval(state.spawnTimer);
+        state.spawnTimer = null;
+      }
+      if (state.moveTimer) {
+        clearInterval(state.moveTimer);
+        state.moveTimer = null;
+      }
+    }
+
+    function clearEnemiesDom() {
+      const layer = document.getElementById("enemiesLayer");
+      layer.innerHTML = "";
+    }
+
+    function spawnEnemy() {
+      if (state.waveSpawned >= state.waveTotal) return;
+      state.waveSpawned++;
+
+      const archetype = determineArchetypeForLevel(state.level);
+      const vis = getArchetypeVisual(archetype);
+      const word = pickPromptWord(archetype);
+
+      const xPct = 18 + Math.random() * 64;
+      const yPct = 18 + Math.random() * 18;
+      const speedPctPerSec = (3.4 + state.level * 0.045) * (archetype === "werpanot_hulk" ? 0.78 : 1);
+
+      const id = `enemy_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const enemy = {
+        id,
+        archetype,
+        emoji: vis.emoji,
+        label: vis.label,
+        badgeClass: vis.badgeClass,
+        word,
+        typedIndex: 0,
+        hp: vis.hp,
+        xPct,
+        yPct,
+        speedPctPerSec,
+        el: null
+      };
+
+      const card = document.createElement("div");
+      card.id = id;
+      card.className = "enemy-card vr-glass rounded-2xl px-3 py-2 text-center min-w-[130px] max-w-[195px]";
+      card.style.left = `${xPct}%`;
+      card.style.top = `${yPct}%`;
+      card.innerHTML = `
+        <div class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border inline-block mb-1 ${vis.badgeClass}">${vis.label}</div>
+        <div class="text-xl sm:text-2xl leading-none mb-1">${vis.emoji}</div>
+        <div class="font-mono-code text-xs sm:text-sm font-extrabold tracking-wider enemy-word-box"></div>
+      `;
+
+      enemy.el = card;
+      updateEnemyWordRender(enemy);
+      document.getElementById("enemiesLayer").appendChild(card);
+      state.enemies.push(enemy);
+      updateHUD();
+    }
+
+    function updateEnemyWordRender(enemy) {
+      if (!enemy.el) return;
+      const box = enemy.el.querySelector(".enemy-word-box");
+      if (!box) return;
+      const matched = enemy.word.slice(0, enemy.typedIndex);
+      const remaining = enemy.word.slice(enemy.typedIndex);
+      box.innerHTML = `<span class="text-emerald-300 underline decoration-emerald-400">${escapeHtml(matched)}</span><span class="text-amber-100">${escapeHtml(remaining)}</span>`;
+    }
+
+    function stepEnemies() {
+      if (!state.waveActive) return;
+      const dt = 0.09;
+      const remainingEnemies = [];
+
+      for (const enemy of state.enemies) {
+        enemy.yPct += enemy.speedPctPerSec * dt;
+        if (enemy.el) {
+          const depthScale = 0.8 + (enemy.yPct / 82) * 0.45;
+          enemy.el.style.top = `${enemy.yPct}%`;
+          enemy.el.style.transform = `translate(-50%, -50%) scale(${depthScale.toFixed(2)})`;
+        }
+
+        if (enemy.yPct >= 76) {
+          // Enemy breached the front VR defense line
+          state.hull = Math.max(0, state.hull - (enemy.archetype === "werpanot_hulk" ? 18 : 10));
+          state.combo = 0;
+          sfxWrongKey();
+          shakeReticle();
+          if (enemy.el) enemy.el.remove();
+          showToast(`${enemy.label} hit spaceship hull!`, "💥");
+
+          if (state.hull <= 0) {
+            handleHullBreach();
+            return;
+          }
+        } else {
+          remainingEnemies.push(enemy);
+        }
+      }
+
+      state.enemies = remainingEnemies;
+      updateHUD();
+      checkWaveComplete();
+    }
+
+    function handleHullBreach() {
+      stopWaveTimers();
+      state.waveActive = false;
+      clearEnemiesDom();
+      state.hull = 100;
+      document.getElementById("twistBanner").textContent = "🚨 Hull Repaired by Emergency Nano-Core! Click LAUNCH WAVE to retry.";
+      appendAuditLog("HULL_BREACH", `Hull breached at Level ${state.level}; emergency repair engaged.`);
+      saveState();
+      updateHUD();
+      speakAI("Hull breached! Emergency nano core restored shields. Launch wave when ready.");
+    }
+
+    function checkWaveComplete() {
+      if (!state.waveActive) return;
+      if (state.waveSpawned >= state.waveTotal && state.enemies.length === 0) {
+        stopWaveTimers();
+        state.waveActive = false;
+        state.score += state.level * 50;
+        unlockNextGem();
+
+        const completedLevel = state.level;
+        if (state.level < 100) {
+          state.level++;
+        }
+        state.hull = Math.min(100, state.hull + 15);
+        document.getElementById("twistBanner").textContent =
+          `🏆 Level ${completedLevel} Cleared! Advanced to Level ${state.level}. Click LAUNCH WAVE for next assault!`;
+        appendAuditLog("WAVE_CLEAR", `Cleared Level ${completedLevel} (Score: ${state.score}, Acc: ${getAccuracy()}%)`);
+        saveState();
+        updateHUD();
+        speakAI(`Level ${completedLevel} cleared! Advancing to level ${state.level}.`);
+      }
+    }
+
+    function fireLaserAtEnemy(enemy) {
+      const stage = document.getElementById("arenaStage");
+      if (!stage || !enemy || !enemy.el) return;
+      const stageRect = stage.getBoundingClientRect();
+      const enemyRect = enemy.el.getBoundingClientRect();
+
+      const startX = stageRect.width / 2;
+      const startY = stageRect.height - 48;
+      const targetX = enemyRect.left - stageRect.left + enemyRect.width / 2;
+      const targetY = enemyRect.top - stageRect.top + enemyRect.height / 2;
+
+      const dx = targetX - startX;
+      const dy = targetY - startY;
+      const dist = Math.hypot(dx, dy);
+      const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+      const bolt = document.createElement("div");
+      bolt.className = "laser-bolt";
+      bolt.style.left = `${startX}px`;
+      bolt.style.top = `${startY}px`;
+      bolt.style.width = `${Math.max(24, dist)}px`;
+      bolt.style.setProperty("--bolt-transform", `rotate(${angleDeg}deg)`);
+      stage.appendChild(bolt);
+
+      setTimeout(() => bolt.remove(), 230);
+    }
+
+    function processTypedChar(rawChar) {
+      if (!rawChar || rawChar.length !== 1) return;
+      if (/[A-Z]/.test(rawChar)) {
+        // Allow uppercase letters smoothly
+      }
+      const ch = rawChar.toLowerCase();
+      if (!/[a-z0-9-]/.test(ch)) return;
+
+      if (!state.waveActive || state.enemies.length === 0) {
+        return;
+      }
+
+      state.totalKeystrokes++;
+
+      // Find an enemy that already has progress matching the prefix + ch, or starts with ch
+      let candidate = state.enemies.find(e => e.typedIndex > 0 && e.word[e.typedIndex] === ch);
+      if (!candidate) {
+        const matches = state.enemies.filter(e => e.word[e.typedIndex] === ch);
+        if (matches.length > 0) {
+          // Pick closest (highest yPct)
+          matches.sort((a, b) => b.yPct - a.yPct);
+          candidate = matches[0];
+        }
+      }
+
+      if (!candidate) {
+        // Wrong character: block shot, play buzz, shake VR reticle, reset combo
+        state.combo = 0;
+        state.currentBuffer = "";
+        sfxWrongKey();
+        shakeReticle();
+        updateBufferUI("BLOCKED (WRONG KEY)", "bg-rose-500/25 text-rose-200");
+        updateHUD();
+        return;
+      }
+
+      // Accurate match: fire energy bolt!
+      state.correctKeystrokes++;
+      state.combo++;
+      if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+
+      candidate.typedIndex++;
+      state.currentBuffer += ch;
+      sfxLaserShoot();
+      fireLaserAtEnemy(candidate);
+
+      if (candidate.el) {
+        candidate.el.classList.remove("hit-flash");
+        void candidate.el.offsetWidth;
+        candidate.el.classList.add("hit-flash");
+      }
+
+      // Highlight locked target
+      state.enemies.forEach(e => e.el && e.el.classList.remove("locked-target"));
+      if (candidate.el) candidate.el.classList.add("locked-target");
+
+      if (candidate.typedIndex >= candidate.word.length) {
+        // Word completed! Deal damage / defeat enemy
+        candidate.hp--;
+        const gained = (100 + state.combo * 15) * (candidate.archetype === "werpanot_hulk" ? 2 : 1);
+        state.score += gained;
+        state.currentBuffer = "";
+
+        if (candidate.hp <= 0) {
+          sfxEnemyDefeated();
+          if (candidate.el) candidate.el.remove();
+          state.enemies = state.enemies.filter(e => e.id !== candidate.id);
+          state.waveDefeated++;
+          if (state.waveDefeated % 3 === 0) {
+            unlockNextGem();
+          }
+          updateBufferUI(`DESTROYED +${gained}`, "bg-emerald-500/25 text-emerald-200");
+        } else {
+          // Multi-HP boss/armored target gets a new word for its next armor layer
+          sfxEnemyHit(true);
+          candidate.typedIndex = 0;
+          candidate.word = pickPromptWord(candidate.archetype);
+          updateEnemyWordRender(candidate);
+          updateBufferUI(`ARMOR CRACKED!`, "bg-amber-500/25 text-amber-200");
+        }
+      } else {
+        sfxEnemyHit(false);
+        updateEnemyWordRender(candidate);
+        updateBufferUI(`HIT (${candidate.typedIndex}/${candidate.word.length})`, "bg-cyan-500/25 text-cyan-200");
+      }
+
+      saveState();
+      updateHUD();
+      checkWaveComplete();
+    }
+
+    function shakeReticle() {
+      const ret = document.getElementById("vrReticle");
+      ret.classList.remove("shake");
+      void ret.offsetWidth;
+      ret.classList.add("shake");
+    }
+
+    function updateBufferUI(statusLabel, badgeClasses = "bg-emerald-500/20 text-emerald-200") {
+      const bufEl = document.getElementById("liveTypedBuffer");
+      const badgeEl = document.getElementById("shotStatusBadge");
+      bufEl.textContent = state.currentBuffer ? state.currentBuffer : "[Type Target Word]";
+      badgeEl.textContent = statusLabel;
+      badgeEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${badgeClasses}`;
+    }
+
+    // =========================================================================
+    // 7. VR PARALLAX & SPARKLER CURSOR TRAIL
+    // =========================================================================
+    function initVRParallaxAndSparkles() {
+      const arena = document.getElementById("arenaStage");
+      const grid = document.getElementById("arenaGrid");
+      const reticle = document.getElementById("vrReticle");
+
+      arena.addEventListener("mousemove", (e) => {
+        const rect = arena.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        if (grid) {
+          grid.style.transform = `rotateX(56deg) rotateZ(${(nx * 6).toFixed(1)}deg) translate(${(nx * 18).toFixed(1)}px, ${(90 + ny * 14).toFixed(1)}px) scale(1.42)`;
+        }
+        if (reticle && !reticle.classList.contains("shake")) {
+          reticle.style.transform = `translate(calc(-50% + ${(nx * 24).toFixed(1)}px), calc(-50% + ${(ny * 18).toFixed(1)}px))`;
+        }
+      });
+
+      if (window.DeviceOrientationEvent) {
+        window.addEventListener("deviceorientation", (ev) => {
+          if (ev.gamma == null || ev.beta == null) return;
+          const gx = Math.max(-1, Math.min(1, ev.gamma / 25));
+          const by = Math.max(-1, Math.min(1, (ev.beta - 45) / 25));
+          if (grid) {
+            grid.style.transform = `rotateX(56deg) rotateZ(${(gx * 7).toFixed(1)}deg) translate(${(gx * 16).toFixed(1)}px, ${(90 + by * 14).toFixed(1)}px) scale(1.42)`;
+          }
+        });
+      }
+
+      let lastSparkle = 0;
+      const palette = ["#00f5b8", "#38bdf8", "#a855f7", "#f472b6", "#facc15"];
+      window.addEventListener("pointermove", (e) => {
+        const now = performance.now();
+        if (now - lastSparkle < 28) return;
+        lastSparkle = now;
+
+        const dot = document.createElement("div");
+        dot.className = "sparkle-dot";
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const dx = `${((Math.random() - 0.5) * 44).toFixed(1)}px`;
+        const dy = `${((Math.random() - 0.5) * 44).toFixed(1)}px`;
+        dot.style.left = `${e.clientX}px`;
+        dot.style.top = `${e.clientY}px`;
+        dot.style.background = color;
+        dot.style.boxShadow = `0 0 10px ${color}`;
+        dot.style.setProperty("--dx", dx);
+        dot.style.setProperty("--dy", dy);
+        document.body.appendChild(dot);
+
+        setTimeout(() => dot.remove(), 660);
+      });
+    }
+
+    // =========================================================================
+    // 8. PERSISTENT PROGRESS & AUDIT LOG (localStorage)
+    // =========================================================================
+    function getAccuracy() {
+      if (state.totalKeystrokes === 0) return 100;
+      return Math.max(0, Math.min(100, Math.round((state.correctKeystrokes / state.totalKeystrokes) * 100)));
+    }
+
+    function appendAuditLog(action, detail) {
+      const entry = {
+        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: new Date().toLocaleString(),
+        level: state.level,
+        score: state.score,
+        action,
+        detail
+      };
+      state.auditLogs.unshift(entry);
+      if (state.auditLogs.length > 60) {
+        state.auditLogs.length = 60;
+      }
+      renderAuditLogs();
+    }
+
+    function renderAuditLogs() {
+      const listEl = document.getElementById("auditLogList");
+      if (!listEl) return;
+      if (!state.auditLogs.length) {
+        listEl.innerHTML = `<div class="text-cyan-300/60 italic py-4 text-center">No audit entries yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = "";
+      state.auditLogs.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "p-2.5 rounded-xl bg-slate-950/75 border border-cyan-400/15 space-y-0.5";
+        div.innerHTML = `
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="font-extrabold text-emerald-300">${escapeHtml(item.action)} • LVL ${item.level}</span>
+            <span class="text-cyan-400/75 font-mono-code">${escapeHtml(item.timestamp)}</span>
+          </div>
+          <div class="text-cyan-100/90 break-words">${escapeHtml(item.detail)}</div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    function saveState() {
+      try {
+        const payload = {
+          level: state.level,
+          score: state.score,
+          combo: state.combo,
+          maxCombo: state.maxCombo,
+          correctKeystrokes: state.correctKeystrokes,
+          totalKeystrokes: state.totalKeystrokes,
+          hull: state.hull,
+          gemsCharged: state.gemsCharged,
+          extractedTokens: state.extractedTokens,
+          extractedUrl: state.extractedUrl,
+          extractedModifier: state.extractedModifier,
+          auditLogs: state.auditLogs
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Storage quota or restricted context
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          appendAuditLog("INIT_SYSTEM", "Initialized Curse in Spaceship (Levels 1–100) save vault.");
+          return;
+        }
+        const saved = JSON.parse(raw);
+        if (typeof saved.level === "number") state.level = Math.max(1, Math.min(100, saved.level));
+        if (typeof saved.score === "number") state.score = saved.score;
+        if (typeof saved.maxCombo === "number") state.maxCombo = saved.maxCombo;
+        if (typeof saved.correctKeystrokes === "number") state.correctKeystrokes = saved.correctKeystrokes;
+        if (typeof saved.totalKeystrokes === "number") state.totalKeystrokes = saved.totalKeystrokes;
+        if (typeof saved.hull === "number") state.hull = Math.max(10, Math.min(100, saved.hull));
+        if (Array.isArray(saved.gemsCharged)) state.gemsCharged = saved.gemsCharged.slice(0, 10);
+        if (Array.isArray(saved.extractedTokens) && saved.extractedTokens.length) {
+          state.extractedTokens = saved.extractedTokens;
+        }
+        if (typeof saved.extractedUrl === "string") state.extractedUrl = saved.extractedUrl;
+        if (typeof saved.extractedModifier === "string") state.extractedModifier = saved.extractedModifier;
+        if (Array.isArray(saved.auditLogs)) state.auditLogs = saved.auditLogs;
+      } catch (err) {
+        appendAuditLog("RECOVERY", "Started fresh state after parse fallback.");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 9. HUD & LEVEL SELECTOR SYNC
+    // =========================================================================
+    function updateHUD() {
+      const ep = getEpisodeInfo(state.level);
+      document.getElementById("hudLevel").textContent = state.level;
+      document.getElementById("hudEpisodeBadge").textContent = ep.name;
+      document.getElementById("hudScore").textContent = state.score;
+      document.getElementById("hudCombo").textContent = `${state.combo}x`;
+      document.getElementById("hudAcc").textContent = `${getAccuracy()}%`;
+
+      document.getElementById("hullText").textContent = `${state.hull} / 100`;
+      document.getElementById("hullBar").style.width = `${state.hull}%`;
+
+      const clearedCount = state.waveDefeated;
+      const pct = state.waveTotal > 0 ? Math.min(100, Math.round((clearedCount / state.waveTotal) * 100)) : 0;
+      document.getElementById("waveProgressText").textContent = `${clearedCount} / ${state.waveTotal} Defeated`;
+      document.getElementById("waveBar").style.width = `${pct}%`;
+
+      const slider = document.getElementById("levelSlider");
+      slider.value = state.level;
+      document.getElementById("selectedLevelLabel").textContent = `Level ${state.level}`;
+      document.getElementById("levelRosterTitle").textContent = `${ep.name} (Level ${state.level}/100)`;
+      document.getElementById("levelRosterDesc").textContent = ep.summary;
+    }
+
+    // =========================================================================
+    // 10. EVENT WIRING & INITIALIZATION
+    // =========================================================================
+    function wireEvents() {
+      document.getElementById("extractBtn").addEventListener("click", () => {
+        const val = document.getElementById("urlInput").value;
+        extractLinkData(val);
+      });
+
+      document.querySelectorAll(".sample-link-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sample = btn.getAttribute("data-sample") || "";
+          document.getElementById("urlInput").value = sample;
+          extractLinkData(sample);
+        });
+      });
+
+      document.getElementById("startWaveBtn").addEventListener("click", () => {
+        startWave();
+      });
+
+      document.getElementById("nextLevelBtn").addEventListener("click", () => {
+        state.level = state.level >= 100 ? 1 : state.level + 1;
+        appendAuditLog("LEVEL_STEP", `Jumped to Level ${state.level}`);
+        saveState();
+        updateHUD();
+        showToast(`Selected Level ${state.level}`, "🌌");
+      });
+
+      document.getElementById("levelSlider").addEventListener("input", (e) => {
+        state.level = Math.max(1, Math.min(100, parseInt(e.target.value, 10) || 1));
+        updateHUD();
+      });
+
+      document.getElementById("levelSlider").addEventListener("change", () => {
+        appendAuditLog("LEVEL_SLIDER", `Set active level to ${state.level}`);
+        saveState();
+      });
+
+      document.querySelectorAll(".jump-lvl-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetLvl = parseInt(btn.getAttribute("data-jump-level"), 10) || 1;
+          state.level = Math.max(1, Math.min(100, targetLvl));
+          appendAuditLog("EPISODE_JUMP", `Jumped to Level ${state.level}`);
+          saveState();
+          updateHUD();
+          speakAI(`Jumping to level ${state.level}`);
+        });
+      });
+
+      document.getElementById("toggleVoiceBtn").addEventListener("click", () => {
+        state.voiceEnabled = !state.voiceEnabled;
+        document.getElementById("voiceLabel").textContent = `AI Voice: ${state.voiceEnabled ? "ON" : "OFF"}`;
+        if (state.voiceEnabled) {
+          speakAI("AI voice online.");
+        } else if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      });
+
+      document.getElementById("toggleSfxBtn").addEventListener("click", () => {
+        state.sfxEnabled = !state.sfxEnabled;
+        document.getElementById("sfxLabel").textContent = `SFX: ${state.sfxEnabled ? "ON" : "OFF"}`;
+        if (state.sfxEnabled) sfxLaserShoot();
+      });
+
+      document.getElementById("toggleMusicBtn").addEventListener("click", () => {
+        state.musicEnabled = !state.musicEnabled;
+        document.getElementById("musicLabel").textContent = `Synth Music: ${state.musicEnabled ? "ON" : "OFF"}`;
+        if (state.musicEnabled) {
+          startSynthMusic();
+          showToast("Synth spaceship soundtrack started!", "🎵");
+        } else {
+          stopSynthMusic();
+          showToast("Synth soundtrack paused.", "🔇");
+        }
+      });
+
+      document.getElementById("speakTwistBtn").addEventListener("click", () => {
+        triggerManualTwist();
+      });
+
+      document.getElementById("saveCheckpointBtn").addEventListener("click", () => {
+        appendAuditLog("MANUAL_SAVE", `Snapshot saved at Level ${state.level}, Score ${state.score}, Gems ${state.gemsCharged.length}/10`);
+        saveState();
+        showToast("Progress snapshot saved to browser storage!", "💾");
+      });
+
+      document.getElementById("clearLogBtn").addEventListener("click", () => {
+        const enteredKey = (document.getElementById("gatePassInput").value || "").trim();
+        if (enteredKey !== LOG_GATE_KEY) {
+          sfxWrongKey();
+          showToast(`Gate key required! Type "${LOG_GATE_KEY}" to wipe audit log.`, "🔒");
+          return;
+        }
+        state.auditLogs = [];
+        saveState();
+        renderAuditLogs();
+        showToast("Audit history wiped with gate key.", "🧹");
+      });
+
+      document.getElementById("clearBufferBtn").addEventListener("click", () => {
+        state.currentBuffer = "";
+        const directInput = document.getElementById("directTypeInput");
+        if (directInput) directInput.value = "";
+        updateBufferUI("CLEARED");
+      });
+
+      // Global keyboard typing-to-shoot when not typing inside URL or gate inputs
+      window.addEventListener("keydown", (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+        const activeId = document.activeElement ? document.activeElement.id : "";
+
+        if (activeId === "urlInput" || activeId === "gatePassInput") {
+          if (e.key === "Enter" && activeId === "urlInput") {
+            e.preventDefault();
+            extractLinkData(document.getElementById("urlInput").value);
+          }
+          return;
+        }
+
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === "Enter" && !state.waveActive && activeTag !== "button") {
+          startWave();
+          return;
+        }
+        if (e.key === "Backspace") {
+          if (state.currentBuffer.length > 0) {
+            state.currentBuffer = state.currentBuffer.slice(0, -1);
+            updateBufferUI("BACKSPACE");
+          }
+          return;
+        }
+        if (e.key.length === 1 && /[a-zA-Z0-9-]/.test(e.key)) {
+          processTypedChar(e.key);
+          const directInput = document.getElementById("directTypeInput");
+          if (directInput && document.activeElement !== directInput) {
+            directInput.value = state.currentBuffer;
+          }
+        }
+      });
+
+      // Mobile / direct input support
+      const directInput = document.getElementById("directTypeInput");
+      directInput.addEventListener("input", (e) => {
+        const val = e.target.value;
+        if (!val) return;
+        const lastChar = val[val.length - 1];
+        processTypedChar(lastChar);
+        e.target.value = state.currentBuffer;
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      document.getElementById("urlInput").value = state.extractedUrl;
+      renderGemsBar();
+      renderAuditLogs();
+      extractLinkData(state.extractedUrl);
+      updateHUD();
+      wireEvents();
+      initVRParallaxAndSparkles();
+    });
+  </script>
+</body>
+</html>
